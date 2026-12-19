@@ -9,6 +9,8 @@
 [![Platform: Windows 10/11](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest)
 [![Isolation: Kernel Containers](https://img.shields.io/badge/Isolation-Kernel%20Containers-22c55e?style=for-the-badge&logo=shield&logoColor=white)](#-key-features)
 [![Latest Release](https://img.shields.io/badge/Release-v1.0.0-2563eb?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest)
+[![Request License](https://img.shields.io/badge/License-Onboarding%20Form-10b981?style=for-the-badge&logo=googleforms&logoColor=white)](https://forms.gle/JYwe4YeMU4ZfSffx9)
+[![WhatsApp Group](https://img.shields.io/badge/WhatsApp-Community%20Group-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://chat.whatsapp.com/IJItXoUjqYfFxJ8qKV5n02)
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/mhksandhu)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-☕-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/mehaksandhudev)
 
@@ -45,11 +47,13 @@
 
 ParallelDesk requires an active **License Key** (bound to your Windows PC and configured with your approved box limit).
 
-To request a License Key or onboard your setup:
-- **Email:** [mehaksandhudev@gmail.com](mailto:mehaksandhudev@gmail.com) *(Subject: `ParallelDesk License Request`)*
-- **GitHub:** [@mehaksandhudev](https://github.com/mehaksandhudev)
+To request a License Key, join our onboarding Zoom walkthrough, or get support:
+1. **Onboarding & License Form:** [Fill out the Registration Form](https://forms.gle/JYwe4YeMU4ZfSffx9)
+2. **Official WhatsApp Group:** [Join the ParallelDesk WhatsApp Group](https://chat.whatsapp.com/IJItXoUjqYfFxJ8qKV5n02) *(setup help, updates & Zoom links)*
+3. **Email:** [mehaksandhudev@gmail.com](mailto:mehaksandhudev@gmail.com) *(Subject: `ParallelDesk License Request`)*
+4. **GitHub:** [@mehaksandhudev](https://github.com/mehaksandhudev)
 
-Please include your **name** and **PC specs (RAM & CPU)** or **desired box limit** in your message.
+Please include your **name** and **PC specs (RAM & CPU)** or **desired box limit** when requesting a key.
 
 ---
 
@@ -134,6 +138,8 @@ flowchart TD
 ## 📧 Contact & Support
 
 - **Developer:** Mehak Sandhu
+- **Onboarding Form:** [https://forms.gle/JYwe4YeMU4ZfSffx9](https://forms.gle/JYwe4YeMU4ZfSffx9)
+- **WhatsApp Community:** [https://chat.whatsapp.com/IJItXoUjqYfFxJ8qKV5n02](https://chat.whatsapp.com/IJItXoUjqYfFxJ8qKV5n02)
 - **Email:** [mehaksandhudev@gmail.com](mailto:mehaksandhudev@gmail.com)
 - **GitHub:** [https://github.com/mehaksandhudev](https://github.com/mehaksandhudev)
 
