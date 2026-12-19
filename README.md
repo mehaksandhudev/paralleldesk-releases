@@ -21,6 +21,7 @@
 - [📥 Download ParallelDesk (v1.0.0)](#-download-paralleldesk-v100)
 - [🔑 How to Get a License Key](#-how-to-get-a-license-key)
 - [⚡ Why ParallelDesk?](#-why-paralleldesk)
+- [🏛️ How ParallelDesk Works (Visual Diagrams)](#️-how-paralleldesk-works-visual-diagrams)
 - [🎯 Key Features](#-key-features)
 - [🚀 Quickstart & Setup](#-quickstart--setup)
 - [📧 Contact & Support](#-contact--support)
@@ -54,12 +55,60 @@ Please include your **name** and **PC specs (RAM & CPU)** or **desired box limit
 
 ## ⚡ Why ParallelDesk?
 
-Managing multiple Loggy3 instances manually leads to overlapping windows, missed clicks, accidental foreground captures, and lost recording segments on shutdown. **ParallelDesk** replaces manual window juggling with a deterministic, hardware-aware control center:
+| Challenge (Manual Setup) | Solution (With ParallelDesk) |
+| :--- | :--- |
+| Windows overlap & block `Start` / `Stop` buttons | **Zero-Overlap Grid Tiling** calculates exact non-overlapping coordinates for your screen |
+| Clicking boxes one by one causes timing drift & missed starts | **Instant Multi-Box Sync** triggers all logged-in boxes together cleanly |
+| Unlogged boxes get clicked by mistake | **Smart Login Detection** skips `Not Logged In` boxes automatically |
+| Windows stay on your main screen during work | **Desktop 2 Stealth Flow** runs boxes on Virtual Desktop 2 and returns you to Desktop 1 |
+| Force-closing loses unsaved recording segments | **Safe Shutdown** restores tray windows, stops cleanly, and waits for finalization |
+| Taking manual screenshots for payout verification | **1-Click Payout Capture** tiles all boxes, saves JPG, and copies to clipboard for WhatsApp |
 
-- **Zero-Overlap Grid Tiling:** Automatically computes non-overlapping window geometry across your exact screen resolution so every `Start` / `Stop` button stays unobstructed.
-- **Instant Multi-Box Sync:** Starts or stops all logged-in boxes simultaneously without window focus fighting.
-- **Desktop 2 Stealth Workflow:** Run all boxes on Windows Virtual Desktop 2 and return to Desktop 1 automatically after starting.
-- **Graceful Recording Finalization:** Restores minimized tray windows, stops all active instances cleanly, and waits for recordings to finalize before closing.
+---
+
+## 🏛️ How ParallelDesk Works (Visual Diagrams)
+
+### 1. Virtual Desktop 2 Stealth & Multi-Box Flow
+
+```mermaid
+flowchart LR
+    A["Desktop 2: ParallelDesk"] --> B["Launch All Boxes"]
+    B --> C["Auto-Tile Non-Overlapping Grid"]
+    C --> D{"Startup Popups?"}
+    D -- "Dismiss 'Got it'" --> E["Click Start All"]
+    E --> F["Skip Not-Logged-In Boxes"]
+    F --> G["Start All Logged-In Boxes Simultaneously"]
+    G --> H["Auto-Switch to Desktop 1 (Your Workspace)"]
+```
+
+### 2. Zero-Overlap Screen Tiling Layout
+
+Every box is sized and positioned dynamically for your display resolution so no `Start` / `Stop` control is ever hidden behind another window:
+
+```text
+┌─────────────────────────┬─────────────────────────┬─────────────────────────┐
+│  Box 1 (Logged In)      │  Box 2 (Logged In)      │  Box 3 (Logged In)      │
+│                         │                         │                         │
+│  [▶ Start / ■ Stop]     │  [▶ Start / ■ Stop]     │  [▶ Start / ■ Stop]     │
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│  Box 4 (Logged In)      │  Box 5 (Logged In)      │  Box 6 (Not Logged In)  │
+│                         │                         │  (Skipped on Start All) │
+│  [▶ Start / ■ Stop]     │  [▶ Start / ■ Stop]     │  [▶ Start / ■ Stop]     │
+└─────────────────────────┴─────────────────────────┴─────────────────────────┘
+```
+
+### 3. Daily Session & Payout Proof Lifecycle
+
+```mermaid
+flowchart TD
+    S1["1. Activate License Key"] --> S2["2. Hardware Advisor (Checks RAM/CPU & Prerequisites)"]
+    S2 --> S3["3. Launch & Tile Boxes on Desktop 2"]
+    S3 --> S4["4. Start All Recordings -> Switch to Desktop 1"]
+    S4 --> S5["5. Stop All & Safe Shutdown (Clean Finalization)"]
+    S5 --> S6["6. Payout Report Capture"]
+    S6 --> S7["Save & Copy for WhatsApp (Ctrl+V)"]
+    S6 --> S8["Confirm & Upload to Cloud"]
+```
 
 ---
 
