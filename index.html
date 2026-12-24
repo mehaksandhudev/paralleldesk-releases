@@ -1,0 +1,325 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ParallelDesk v1.0.0 â€” Meet Presenter Deck</title>
+<style>
+  :root {
+    --bg: #0f1115; --surface: #161920; --border: #242936;
+    --text: #f4f4f5; --muted: #94a3b8; --blue: #2563eb; --green: #10b981; --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+  nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 24px; background: #12151c; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 20; flex-wrap: wrap;
+  }
+  .brand { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .brand span { color: #60a5fa; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab {
+    padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .tab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  main { flex: 1; padding: 26px 32px; max-width: 1400px; width: 100%; margin: 0 auto; }
+  .slide { display: none; animation: fadeIn 0.2s ease; }
+  .slide.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  h1 { margin: 0 0 6px; font-size: 28px; }
+  .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+
+  .steps { display: grid; grid-template-columns: repeat(5, minmax(190px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between; min-height: 290px;
+  }
+  .card.highlight { border-color: var(--blue); background: linear-gradient(180deg, #161e31 0%, var(--surface) 100%); }
+  .card.stealth { border-color: var(--green); background: linear-gradient(180deg, #10241e 0%, var(--surface) 100%); }
+  .step-num { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #60a5fa; margin-bottom: 6px; }
+  .card.stealth .step-num { color: #34d399; }
+  .card h3 { margin: 0 0 10px; font-size: 17px; }
+  .card ul { margin: 0; padding-left: 17px; color: #cbd5e1; font-size: 13px; line-height: 1.6; }
+  .card li { margin-bottom: 6px; }
+  .tag { margin-top: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; color: var(--muted); }
+  .tag strong { color: #fff; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .panel h3 { margin: 0 0 12px; font-size: 16px; color: #60a5fa; }
+  .panel p { margin: 0; color: #cbd5e1; font-size: 13.5px; line-height: 1.6; }
+  .rule { background: var(--bg); border-left: 3px solid var(--green); padding: 12px 14px; border-radius: 6px; margin-bottom: 12px; font-size: 13.5px; line-height: 1.55; }
+  .rule.warn { border-left-color: var(--amber); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+  kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 2px 6px; font-size: 12px; font-family: monospace; color: #fff; }
+
+  .link-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+  }
+  .link-info { overflow: hidden; }
+  .link-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .link-url { font-size: 12px; color: #60a5fa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn-group { display: flex; gap: 8px; flex-shrink: 0; }
+  button.action {
+    padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border); background: #1e293b;
+    color: #fff; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  button.action:hover { background: #293548; }
+  button.action.primary { background: var(--blue); border-color: var(--blue); }
+
+  .roadmap-img { width: 100%; max-height: 75vh; object-fit: contain; border-radius: 12px; border: 1px solid var(--border); background: #000; }
+  footer {
+    padding: 10px 24px; border-top: 1px solid var(--border); background: #12151c;
+    display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="brand">âš¡ <span>ParallelDesk</span> v1.0.0 â€” Presenter Deck</div>
+    <div class="tabs">
+      <button class="tab active" onclick="goSlide(0)">1. Setup Roadmap</button>
+      <button class="tab" onclick="goSlide(1)">2. Rules &amp; Fixes</button>
+      <button class="tab" onclick="goSlide(2)">3. Deep FAQ</button>
+      <button class="tab" onclick="goSlide(3)">4. Infographic</button>
+      <button class="tab" onclick="goSlide(4)">ðŸ”— Quick Links &amp; Copy</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- SLIDE 1: 5-STEP ROADMAP -->
+    <section class="slide active">
+      <h1>âš¡ Setup &amp; Stealth Workflow Roadmap</h1>
+      <div class="subtitle">Follow these 5 steps to run multiple isolated boxes cleanly on Virtual Desktop 2 while working normally on Desktop 1.</div>
+      <div class="steps">
+        <div class="card">
+          <div>
+            <div class="step-num">Step 01</div>
+            <h3>Install &amp; Activate</h3>
+            <ul>
+              <li>Run <strong>ParallelDesk-Setup-v1.0.0.exe</strong></li>
+              <li>SmartScreen: <em>More info â†’ Run anyway</em></li>
+              <li>Enter your <strong>License Key</strong></li>
+              <li><strong>Setup Advisor</strong> checks prerequisites &amp; safe box limit</li>
+            </ul>
+          </div>
+          <div class="tag"><strong>Note:</strong> 1-time PC restart if driver installs</div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="step-num">Step 02</div>
+            <h3>Desktop 2 Setup</h3>
+            <ul>
+              <li>Create Desktop 2: <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>D</kbd></li>
+              <li>Open <strong>ParallelDesk</strong> on Desktop 2</li>
+              <li>Click <strong>+ Add Box</strong> up to your limit</li>
+              <li>Click <strong>Launch All</strong> &amp; sign into each box once</li>
+            </ul>
+          </div>
+          <div class="tag"><strong>First popup:</strong> Check "Don't check compatibility" â†’ OK</div>
+        </div>
+
+        <div class="card highlight">
+          <div>
+            <div class="step-num">Step 03</div>
+            <h3>Start &amp; Go Stealth</h3>
+            <ul>
+              <li>Click <strong>Launch All</strong> (auto-tiles windows)</li>
+              <li>Dismiss any <strong>"Got it"</strong> dialogs</li>
+              <li>Click <strong>Start All</strong> (skips Not Logged In)</li>
+              <li>Auto-switches back to <strong>Desktop 1</strong></li>
+            </ul>
+          </div>
+          <div class="tag"><strong>Work normally</strong> on Desktop 1!</div>
+        </div>
+
+        <div class="card stealth">
+          <div>
+            <div class="step-num">Step 04</div>
+            <h3>Stealth Stop (Desktop 1)</h3>
+            <ul>
+              <li><strong>Do NOT</strong> switch back to Desktop 2 while recording</li>
+              <li>Open ParallelDesk on <strong>Desktop 1</strong></li>
+              <li>Click <strong>Kill All</strong> to stop instantly</li>
+            </ul>
+          </div>
+          <div class="tag"><strong>Zero risk</strong> of capturing other windows</div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="step-num">Step 05</div>
+            <h3>Earnings &amp; Payout</h3>
+            <ul>
+              <li>Switch to <strong>Desktop 2</strong> (<kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>â†’</kbd>)</li>
+              <li>Click <strong>Launch All</strong> (<strong>do NOT</strong> click Start)</li>
+              <li>View hours &amp; click <strong>Payout Report</strong></li>
+              <li><strong>Save &amp; Copy for WhatsApp</strong> (<kbd>Ctrl</kbd>+<kbd>V</kbd>) + Upload</li>
+            </ul>
+          </div>
+          <div class="tag"><strong>Submit</strong> every 14-day payout</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: RULES & TROUBLESHOOTING -->
+    <section class="slide">
+      <h1>ðŸ›¡ï¸ Golden Rules &amp; Quick Troubleshooting</h1>
+      <div class="subtitle">Essential habits for safe, zero-issue operation.</div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Key Rules to Remember</h3>
+          <div class="rule"><strong>1. Keep Boxes on Desktop 2:</strong> Always launch, tile, and view your boxes on Virtual Desktop 2. Keep Desktop 1 for normal work.</div>
+          <div class="rule"><strong>2. Dismiss Popups Before Start All:</strong> After clicking Launch All, close any "Got it" popups on the boxes first, then click Start All.</div>
+          <div class="rule warn"><strong>3. Stealth Stop via Kill All:</strong> Never switch back to Desktop 2 while recording. Click <strong>Kill All</strong> from Desktop 1, then relaunch (without starting) to view hours.</div>
+          <div class="rule"><strong>4. Payout Day Proof:</strong> Use <strong>Payout Report</strong> â†’ <strong>Save &amp; Copy for WhatsApp</strong> â†’ paste into our WhatsApp group and click <strong>Confirm &amp; Upload</strong>.</div>
+        </div>
+        <div class="panel">
+          <h3>Quick Troubleshooting</h3>
+          <table>
+            <thead><tr><th>Issue</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Box says <strong>Not Logged In</strong></td><td>Click <strong>Launch</strong> on that row, sign in, then click <strong>Refresh</strong>.</td></tr>
+              <tr><td><strong>Start All</strong> missed a box</td><td>Ensure no popup covered the Start button and don't move mouse during click batch.</td></tr>
+              <tr><td>Changed PC / Reinstalled Windows</td><td>Message in WhatsApp for an instant <strong>Reset PC</strong> unbind.</td></tr>
+              <tr><td>Compatibility popup</td><td>Check <em>"In the future, don't check software compatibility"</em> â†’ <strong>OK</strong>.</td></tr>
+              <tr><td>Need more boxes</td><td>Request an upgrade in WhatsApp with your RAM/CPU specs.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: DEEP FAQ -->
+    <section class="slide">
+      <h1>ðŸ’¬ Frequently Asked Questions</h1>
+      <div class="subtitle">Clear answers to every common question before you start.</div>
+      <div class="grid-3">
+        <div class="panel">
+          <h3>1. Why is it free upfront?</h3>
+          <p>Zero upfront cost. You only pay a small <strong>15%â€“20% share</strong> from your actual 14-day payouts on the extra earnings ParallelDesk unlocks. If you don't earn, you pay nothing.</p>
+        </div>
+        <div class="panel">
+          <h3>2. Is it safe for my accounts?</h3>
+          <p>Each box runs in its own isolated container on <strong>Desktop 2</strong> while you work on <strong>Desktop 1</strong>. Stopping via <strong>Kill All</strong> from Desktop 1 prevents other windows from being captured.</p>
+        </div>
+        <div class="panel">
+          <h3>3. How many boxes can I run?</h3>
+          <p>The built-in <strong>Setup Advisor</strong> checks your RAM and CPU to recommend a safe limit (typically 3â€“6+ boxes) so your system stays smooth.</p>
+        </div>
+        <div class="panel">
+          <h3>4. Why did SmartScreen warn me?</h3>
+          <p>Windows shows a standard warning for new v1.0 indie apps without a paid corporate certificate. Click <em>More info â†’ Run anyway</em> once.</p>
+        </div>
+        <div class="panel">
+          <h3>5. What if I change my PC?</h3>
+          <p>Keys are bound to 1 PC for security. If you switch devices or reinstall Windows, message us in WhatsApp and we'll click <strong>Reset PC</strong>.</p>
+        </div>
+        <div class="panel">
+          <h3>6. How do payout checks work?</h3>
+          <p>Every 14-day payout cycle, click <strong>Payout Report</strong>, paste the screenshot into our WhatsApp group (<kbd>Ctrl</kbd>+<kbd>V</kbd>), and settle the agreed share after getting paid.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: INFOGRAPHIC IMAGE -->
+    <section class="slide">
+      <h1>ðŸ–¼ï¸ Visual Workflow Roadmap</h1>
+      <div class="subtitle">Quick 1-screen visual overview for screen sharing.</div>
+      <img class="roadmap-img" src="roadmap.jpg" alt="ParallelDesk Workflow Roadmap" />
+    </section>
+
+    <!-- SLIDE 5: PRESENTER QUICK LINKS -->
+    <section class="slide">
+      <h1>ðŸ”— Presenter Quick Links &amp; 1-Click Copy</h1>
+      <div class="subtitle">Click Copy to paste any link straight into Zoom/Meet chat without leaving this tab.</div>
+
+      <div class="link-row">
+        <div class="link-info">
+          <div class="link-title">ðŸ“¥ ParallelDesk v1.0.0 Installer (Direct Download)</div>
+          <div class="link-url">https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest/download/ParallelDesk-Setup-v1.0.0.exe</div>
+        </div>
+        <div class="btn-group">
+          <button class="action primary" onclick="copyText('https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest/download/ParallelDesk-Setup-v1.0.0.exe', this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="link-row">
+        <div class="link-info">
+          <div class="link-title">ðŸ“– GitHub Releases &amp; Setup Guide</div>
+          <div class="link-url">https://github.com/mehaksandhudev/paralleldesk-releases</div>
+        </div>
+        <div class="btn-group">
+          <button class="action primary" onclick="copyText('https://github.com/mehaksandhudev/paralleldesk-releases', this)">Copy</button>
+          <button class="action" onclick="window.open('https://github.com/mehaksandhudev/paralleldesk-releases','_blank')">Open</button>
+        </div>
+      </div>
+
+      <div class="link-row">
+        <div class="link-info">
+          <div class="link-title">ðŸ’¬ Official WhatsApp Group</div>
+          <div class="link-url">https://chat.whatsapp.com/IJItXoUjqYfFxJ8qKV5n02</div>
+        </div>
+        <div class="btn-group">
+          <button class="action primary" onclick="copyText('https://chat.whatsapp.com/IJItXoUjqYfFxJ8qKV5n02', this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="link-row">
+        <div class="link-info">
+          <div class="link-title">ðŸ“ Onboarding Registration Form</div>
+          <div class="link-url">https://forms.gle/JYwe4YeMU4ZfSffx9</div>
+        </div>
+        <div class="btn-group">
+          <button class="action primary" onclick="copyText('https://forms.gle/JYwe4YeMU4ZfSffx9', this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="link-row">
+        <div class="link-info">
+          <div class="link-title">ðŸ“§ Support Email</div>
+          <div class="link-url">mehaksandhudev@gmail.com</div>
+        </div>
+        <div class="btn-group">
+          <button class="action primary" onclick="copyText('mehaksandhudev@gmail.com', this)">Copy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Shortcuts: <kbd>â†</kbd> / <kbd>â†’</kbd> Switch Slides Â· <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>D</kbd> New Desktop Â· <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>â†</kbd>/<kbd>â†’</kbd> Switch Desktop</div>
+    <div>ParallelDesk v1.0.0 Â· Mehak Sandhu (@mehaksandhudev)</div>
+  </footer>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+    const tabs = document.querySelectorAll('.tab');
+    function goSlide(idx) {
+      current = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      tabs.forEach((t, i) => t.classList.toggle('active', i === current));
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') goSlide(current + 1);
+      if (e.key === 'ArrowLeft') goSlide(current - 1);
+    });
+    function copyText(txt, btn) {
+      navigator.clipboard.writeText(txt);
+      const old = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = old, 1400);
+    }
+  </script>
+</body>
+</html>
