@@ -8,7 +8,7 @@
 [![Creator: Mehak Sandhu](https://img.shields.io/badge/Creator-Mehak%20Sandhu%20(@mehaksandhudev)-gold?style=for-the-badge&logo=github&logoColor=black)](https://github.com/mehaksandhudev)
 [![Platform: Windows 10/11](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest)
 [![Isolation: Kernel Containers](https://img.shields.io/badge/Isolation-Kernel%20Containers-22c55e?style=for-the-badge&logo=shield&logoColor=white)](#-key-features)
-[![Latest Release](https://img.shields.io/badge/Release-v1.0.0-2563eb?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Release-v1.0.1-2563eb?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest)
 [![Request License](https://img.shields.io/badge/License-Onboarding%20Form-10b981?style=for-the-badge&logo=googleforms&logoColor=white)](https://forms.gle/JYwe4YeMU4ZfSffx9)
 [![WhatsApp Group](https://img.shields.io/badge/WhatsApp-Community%20Group-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://chat.whatsapp.com/IJItXoUjqYfFxJ8qKV5n02)
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/mhksandhu)
@@ -32,13 +32,13 @@
 
 ---
 
-## 📥 Download ParallelDesk (v1.0.0)
+## 📥 Download ParallelDesk (v1.0.1)
 
 > ⚠️ **Closed-Source Binary Distribution:** This repository hosts official compiled releases only. No source code or internal architecture is published here.
 
 | Package | Description | Direct Link |
 | :--- | :--- | :--- |
-| **Windows Installer (Recommended)** | Full setup wizard (`ParallelDesk-Setup-v1.0.0.exe`) with Start Menu shortcuts & clean uninstaller | [**Download Installer (.exe)**](https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest/download/ParallelDesk-Setup-v1.0.0.exe) |
+| **Windows Installer (Recommended)** | Full setup wizard (`ParallelDesk-Setup-v1.0.1.exe`) with Start Menu shortcuts & clean uninstaller | [**Download Installer (.exe)**](https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest/download/ParallelDesk-Setup-v1.0.1.exe) |
 | **Portable Executable** | Standalone `ParallelDesk.exe` (also used by the built-in verified auto-updater) | [**Download Portable (.exe)**](https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest/download/ParallelDesk.exe) |
 
 ---
@@ -128,7 +128,7 @@ flowchart TD
 
 ## 🚀 Quickstart & Setup
 
-1. **Download & Install:** Run [`ParallelDesk-Setup-v1.0.0.exe`](https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest/download/ParallelDesk-Setup-v1.0.0.exe) on Windows 10/11 (64-bit).
+1. **Download & Install:** Run [`ParallelDesk-Setup-v1.0.1.exe`](https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest/download/ParallelDesk-Setup-v1.0.1.exe) on Windows 10/11 (64-bit).
 2. **Activate License:** Enter the License Key issued to you via [mehaksandhudev@gmail.com](mailto:mehaksandhudev@gmail.com).
 3. **Run Setup Advisor:** ParallelDesk automatically verifies system prerequisites, configures your isolated environment, and recommends safe box limits for your hardware.
 4. **Launch & Record:** Switch to **Windows Virtual Desktop 2** (`Win + Ctrl + Right`), click **Launch All**, log into your boxes once, and click **Start All**.
