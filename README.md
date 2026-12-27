@@ -20,7 +20,7 @@
 
 ## 📑 Table of Contents
 
-- [📥 Download ParallelDesk (v1.0.0)](#-download-paralleldesk-v100)
+- [📥 Download ParallelDesk (v1.0.2)](#-download-paralleldesk-v102)
 - [🔑 How to Get a License Key](#-how-to-get-a-license-key)
 - [⚡ Why ParallelDesk?](#-why-paralleldesk)
 - [🏛️ How ParallelDesk Works (Visual Diagrams)](#️-how-paralleldesk-works-visual-diagrams)
