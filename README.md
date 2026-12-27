@@ -3,7 +3,7 @@
 # ⚡ ParallelDesk — Multi-Box Windows Orchestrator
 
 **A closed-source Windows desktop orchestrator for running multiple isolated Loggy3 instances side-by-side with zero-latency synchronized control, Virtual Desktop stealth, and cloud license management.**  
-*Engineered with kernel-level container isolation, zero-overlap smart tiling, safe recording shutdown, and instant WhatsApp & cloud payout reporting.*
+*Engineered with kernel-level container isolation, 1-click Start button calibration, a collapsible Desktop 1 status & Kill All HUD, and instant WhatsApp & cloud payout reporting.*
 
 [![Creator: Mehak Sandhu](https://img.shields.io/badge/Creator-Mehak%20Sandhu%20(@mehaksandhudev)-gold?style=for-the-badge&logo=github&logoColor=black)](https://github.com/mehaksandhudev)
 [![Platform: Windows 10/11](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest)
@@ -119,10 +119,12 @@ flowchart TD
 ## 🎯 Key Features
 
 - **Smart Box Discovery & Login Detection:** Automatically detects existing isolated boxes and distinguishes `Logged In` vs `Not Logged In` boxes before starting.
-- **Popup-Safe `Start All` Flow:** Launches and tiles logged-in windows first, lets you dismiss any startup dialogs, and only then starts all recordings together.
-- **1-Click `Stop All & Safe Shutdown`:** Restores tray-minimized boxes, tiles them, and stops every active recording cleanly.
+- **1-Click `Calibrate Start` Overlay:** Click once on any `Start` button through a safe glass overlay to lock in exact coordinates for your screen resolution & scaling—with green target previews across every tiled box.
+- **Popup-Safe `Start All` Flow:** Minimizes ParallelDesk, tiles all logged-in windows in front, lets you dismiss any startup dialogs, starts all recordings together, and jumps straight back to **Desktop 1**.
+- **Desktop 1 Circle HUD & `Ctrl + Alt + K`:** A tiny draggable `46×46` status circle follows you to **Desktop 1** (expands on click for 1-click **`Kill All`**), plus a global **`Ctrl + Alt + K`** hotkey and System Tray menu.
+- **Per-Box Controls (`Launch`, `Show / Hide`, `Start`, `Stop`, `Kill`, `Remove`):** Full control over individual boxes without touching your saved logins on disk.
 - **Payout Report + WhatsApp Share:** Captures a clean tiled screenshot of all visible Loggy3 windows, lets you **Save & Copy for WhatsApp** (`Ctrl+V` straight into your group) or **Confirm & Upload** directly.
-- **Hardware Advisor & Auto-Updates:** Recommends safe box limits for your RAM/CPU and delivers verified in-app updates and announcements.
+- **Hardware Advisor & Safe Auto-Updates:** Recommends safe box limits for your RAM/CPU and delivers verified in-app updates without ever touching your saved boxes.
 
 ---
 
