@@ -26,6 +26,7 @@
 - [🏛️ How ParallelDesk Works (Visual Diagrams)](#️-how-paralleldesk-works-visual-diagrams)
 - [🎯 Key Features](#-key-features)
 - [🚀 Quickstart & Setup](#-quickstart--setup)
+- [❓ Frequently Asked Questions & Rules](#-frequently-asked-questions--rules)
 - [📧 Contact & Support](#-contact--support)
 - [☕ Support & Donations](#-support--donations)
 - [📄 License & Distribution Notice](#-license--distribution-notice)
@@ -133,7 +134,62 @@ flowchart TD
 1. **Download & Install:** Run [`ParallelDesk-Setup-v1.0.2.exe`](https://github.com/mehaksandhudev/paralleldesk-releases/releases/latest/download/ParallelDesk-Setup-v1.0.2.exe) on Windows 10/11 (64-bit).
 2. **Activate License:** Enter the License Key issued to you via [mehaksandhudev@gmail.com](mailto:mehaksandhudev@gmail.com).
 3. **Run Setup Advisor:** ParallelDesk automatically verifies system prerequisites, configures your isolated environment, and recommends safe box limits for your hardware.
-4. **Launch & Record:** Switch to **Windows Virtual Desktop 2** (`Win + Ctrl + Right`), click **Launch All**, log into your boxes once, and click **Start All**.
+4. **Calibrate Once (`Calibrate Start`):** On **Windows Virtual Desktop 2** (`Win + Ctrl + Right`), click **Launch All**, log into your boxes, click **Calibrate Start**, and click once on any `Start` button so green target dots align on every box.
+5. **Start & Go Stealth:** Click **Start All** — ParallelDesk starts all logged-in boxes together and switches back to **Desktop 1** with your **Circle Status & Kill All HUD**.
+
+---
+
+## ❓ Frequently Asked Questions & Rules
+
+<details open>
+<summary><strong>1. When should I click "Calibrate Start"?</strong></summary>
+
+Whenever you **add or remove boxes**, **change screen resolution/display scaling**, or **move to a new monitor**, click **`Calibrate Start`** once. Window sizes adjust to fit your grid, so re-calibrating (takes 2 seconds) ensures **`Start All`** never misses a single `Start` button!
+
+</details>
+
+<details>
+<summary><strong>2. Why is ParallelDesk free upfront?</strong></summary>
+
+There is **no upfront fee**. You only share **`15%–20%`** from your actual 14-day payouts unlocked by ParallelDesk. If you don't earn, you pay nothing.
+
+</details>
+
+<details>
+<summary><strong>3. Is it safe for my accounts?</strong></summary>
+
+Yes — each box runs in its own isolated container on **Desktop 2** while you work on **Desktop 1**. At the end of a session, use **`Kill All`** from **Desktop 1** (via the **Circle HUD** or **`Ctrl + Alt + K`**) instead of switching back to Desktop 2 while recording, so other windows are never captured.
+
+</details>
+
+<details>
+<summary><strong>4. Will updating delete my boxes or saved logins?</strong></summary>
+
+**No.** Simply click **`Update Now`** inside the app or run the new `ParallelDesk-Setup-v1.0.2.exe` installer directly **without uninstalling first** — all your boxes, logins, and settings stay 100% intact.
+
+</details>
+
+<details>
+<summary><strong>5. How do I hide or remove an unlogged/unused box?</strong></summary>
+
+Click **`Remove`** on that row — it removes the box from your ParallelDesk list without deleting your data, and you can bring it back anytime with **`+ Add Box`**.
+
+</details>
+
+<details>
+<summary><strong>6. Why did Windows SmartScreen or a Compatibility popup appear?</strong></summary>
+
+- **SmartScreen:** Normal for newly released Windows apps without a paid corporate certificate — click **More info -> Run anyway**.
+- **First-run Compatibility dialog:** Check **"In the future, don't check software compatibility"** and click **OK** (appears once only).
+
+</details>
+
+<details>
+<summary><strong>7. What if I change my PC or reinstall Windows?</strong></summary>
+
+Each License Key is bound to 1 PC for security. Message us in the [WhatsApp Group](https://chat.whatsapp.com/IJItXoUjqYfFxJ8qKV5n02) or email [mehaksandhudev@gmail.com](mailto:mehaksandhudev@gmail.com) for an instant **Reset PC**.
+
+</details>
 
 ---
 
