@@ -2,7 +2,7 @@
 
 # ⚡ ParallelDesk — Multi-Box Windows Orchestrator
 
-**A closed-source Windows desktop orchestrator for running multiple isolated Loggy3 instances side-by-side with zero-latency synchronized control, Virtual Desktop stealth, and cloud license management.**  
+**A closed-source Windows desktop orchestrator for running multiple isolated desktop instances side-by-side with zero-latency synchronized control, Virtual Desktop stealth, and cloud license management.**  
 *Engineered with kernel-level container isolation, 1-click Start button calibration, a collapsible Desktop 1 status & Kill All HUD, and instant WhatsApp & cloud payout reporting.*
 
 [![Creator: Mehak Sandhu](https://img.shields.io/badge/Creator-Mehak%20Sandhu%20(@mehaksandhudev)-gold?style=for-the-badge&logo=github&logoColor=black)](https://github.com/mehaksandhudev)
@@ -124,7 +124,7 @@ flowchart TD
 - **Popup-Safe `Start All` Flow:** Minimizes ParallelDesk, tiles all logged-in windows in front, lets you dismiss any startup dialogs, starts all recordings together, and jumps straight back to **Desktop 1**.
 - **Desktop 1 Circle HUD & `Ctrl + Alt + K`:** A tiny draggable `46×46` status circle follows you to **Desktop 1** (expands on click for 1-click **`Kill All`**), plus a global **`Ctrl + Alt + K`** hotkey and System Tray menu.
 - **Per-Box Controls (`Launch`, `Show / Hide`, `Start`, `Stop`, `Kill`, `Remove`):** Full control over individual boxes without touching your saved logins on disk.
-- **Payout Report + WhatsApp Share:** Captures a clean tiled screenshot of all visible Loggy3 windows, lets you **Save & Copy for WhatsApp** (`Ctrl+V` straight into your group) or **Confirm & Upload** directly.
+- **Payout Report + WhatsApp Share:** Captures a clean tiled screenshot of all visible box windows, lets you **Save & Copy for WhatsApp** (`Ctrl+V` straight into your group) or **Confirm & Upload** directly.
 - **Hardware Advisor & Safe Auto-Updates:** Recommends safe box limits for your RAM/CPU and delivers verified in-app updates without ever touching your saved boxes.
 
 ---
